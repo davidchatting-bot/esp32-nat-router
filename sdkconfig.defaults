@@ -1,0 +1,17 @@
+# NAT (NAPT) support - routes open-AP clients out through the STA uplink
+CONFIG_LWIP_IPV4_NAPT=y
+CONFIG_LWIP_IP_FORWARD=y
+
+# Required alongside NAPT: without this the WiFi driver's RX buffer reuse
+# can corrupt in-flight NAT header rewrites.
+CONFIG_LWIP_L2_TO_L3_COPY=y
+
+# Concurrent captive-portal probes (iOS/Android fire several in parallel)
+# plus the DNS hijack socket, httpd, and STA connection.
+CONFIG_LWIP_MAX_SOCKETS=16
+CONFIG_LWIP_MAX_ACTIVE_TCP=16
+CONFIG_LWIP_MAX_LISTENING_TCP=8
+
+# httpd needs a few more concurrent connections than the IDF default (7)
+# to comfortably serve the setup page plus parallel OS probes.
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
